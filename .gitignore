@@ -1,0 +1,17 @@
+# Secret environment variables
+.env
+.env.local
+
+# Dependency directories
+node_modules/
+client/node_modules/
+
+# Local export files
+exports/*.txt
+
+# Build output directories
+client/dist/
+
+# System files
+.DS_Store
+Thumbs.db
