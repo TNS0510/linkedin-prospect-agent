@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Search, Loader2, Copy, Check, FileText, AlertCircle } from 'lucide-react';
 
+// Use environment variable in production, or fallback to relative path locally
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 export default function App() {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,7 +17,7 @@ export default function App() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/research', {
+      const response = await fetch(`${API_BASE_URL}/api/research`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
